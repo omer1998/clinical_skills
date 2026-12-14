@@ -1,0 +1,48 @@
+{
+  "id": "bundle.neurological",
+  "version": 2,
+  "systems": [
+    {
+      "id": "neurological",
+      "name": "Neurological",
+      "summary": "Cranial nerves, limb neurology and coordination.",
+      "iconKey": "neurological",
+      "sortOrder": 3
+    }
+  ],
+  "examinations": [
+    {
+      "id": "neuro_upper_limb",
+      "systemId": "neurological",
+      "title": "Upper limb neurological examination",
+      "description": "Tone, power, reflexes, coordination and sensation of the upper limbs.",
+      "clinicalPurpose": "Localise upper and lower motor neurone lesions.",
+      "estimatedMinutes": 30,
+      "difficulty": "advanced",
+      "sortOrder": 0,
+      "reviewStatus": "pendingClinicalReview"
+    },
+    {
+      "id": "neuro_lower_limb",
+      "systemId": "neurological",
+      "title": "Lower limb neurological examination",
+      "description": "Tone, power, reflexes, coordination, sensation and gait.",
+      "clinicalPurpose": "Localise neurological lesions affecting the lower limbs.",
+      "estimatedMinutes": 30,
+      "difficulty": "advanced",
+      "sortOrder": 1,
+      "reviewStatus": "pendingClinicalReview"
+    },
+    {
+      "id": "neuro_cranial_nerves",
+      "systemId": "neurological",
+      "title": "Cranial nerve examination",
+      "description": "Systematic examination of cranial nerves I to XII.",
+      "clinicalPurpose": "Detect and localise cranial nerve lesions.",
+      "estimatedMinutes": 30,
+      "difficulty": "advanced",
+      "sortOrder": 2,
+      "reviewStatus": "pendingClinicalReview"
+    }
+  ]
+}

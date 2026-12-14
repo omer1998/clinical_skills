@@ -1,0 +1,38 @@
+{
+  "id": "bundle.endocrine",
+  "version": 2,
+  "systems": [
+    {
+      "id": "endocrine",
+      "name": "Endocrine-related",
+      "summary": "Thyroid status, neck examination and diabetic foot.",
+      "iconKey": "endocrine",
+      "sortOrder": 5
+    }
+  ],
+  "examinations": [
+    {
+      "id": "endo_thyroid",
+      "systemId": "endocrine",
+      "title": "Thyroid status examination",
+      "description": "Examination of the neck and peripheral signs of thyroid dysfunction.",
+      "clinicalPurpose": "Assess goitre and clinical thyroid status.",
+      "estimatedMinutes": 20,
+      "difficulty": "intermediate",
+      "sortOrder": 0,
+      "reviewStatus": "pendingClinicalReview"
+    },
+    {
+      "id": "endo_diabetic_foot",
+      "systemId": "endocrine",
+      "title": "Diabetic foot examination",
+      "description": "Inspection, vascular and neurological assessment of the feet.",
+      "clinicalPurpose": "Identify ulceration risk, neuropathy and peripheral arterial disease.",
+      "estimatedMinutes": 15,
+      "difficulty": "foundation",
+      "isFocused": true,
+      "sortOrder": 1,
+      "reviewStatus": "pendingClinicalReview"
+    }
+  ]
+}
