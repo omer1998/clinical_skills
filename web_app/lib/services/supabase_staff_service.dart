@@ -138,16 +138,13 @@ class SupabaseStaffService {
     if (client != null) {
       final rows = await client
           .from('content_bundles')
-          .select('id, version, updated_at, payload');
+          .select('id, version, payload');
       for (final row in (rows as List).cast<Map<String, dynamic>>()) {
         final payload = Map<String, dynamic>.from(
           row['payload'] as Map<String, dynamic>,
         );
         payload['id'] = row['id'];
         payload['version'] = row['version'];
-        if (row['updated_at'] != null) {
-          payload['updatedAt'] = row['updated_at'];
-        }
         bundles.add(ClinicalBundle.fromJson(payload));
       }
     } else {
@@ -183,17 +180,15 @@ class SupabaseStaffService {
     }
 
     try {
-      final now = DateTime.now().toUtc();
       final systemId = bundle.systems.first.id;
       await client.from('content_bundles').upsert({
         'id': bundle.id,
         'system_id': systemId,
         'version': bundle.version,
         'payload': bundle.toJson(),
-        'updated_at': now.toIso8601String(),
+        'updated_at': DateTime.now().toUtc().toIso8601String(),
         'updated_by': currentUser?.id,
       });
-      bundle.updatedAt = now;
       notify();
       return null;
     } catch (e) {

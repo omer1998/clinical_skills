@@ -10,9 +10,6 @@ _ContentBundleDto _$ContentBundleDtoFromJson(Map<String, dynamic> json) =>
     _ContentBundleDto(
       id: json['id'] as String,
       version: (json['version'] as num).toInt(),
-      updatedAt: json['updatedAt'] == null
-          ? null
-          : DateTime.parse(json['updatedAt'] as String),
       systems:
           (json['systems'] as List<dynamic>?)
               ?.map(
@@ -36,7 +33,6 @@ Map<String, dynamic> _$ContentBundleDtoToJson(_ContentBundleDto instance) =>
     <String, dynamic>{
       'id': instance.id,
       'version': instance.version,
-      'updatedAt': instance.updatedAt?.toIso8601String(),
       'systems': instance.systems.map((e) => e.toJson()).toList(),
       'examinations': instance.examinations.map((e) => e.toJson()).toList(),
       'clinicalSigns': instance.clinicalSigns.map((e) => e.toJson()).toList(),

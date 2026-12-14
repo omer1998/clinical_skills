@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:clinical_examination/app.dart';
 import 'package:clinical_examination/core/config/supabase_config.dart';
-import 'package:clinical_examination/core/content/content_seeder.dart';
+import 'package:clinical_examination/core/content/content_bundle_registry.dart';
 import 'package:clinical_examination/core/content/content_sync_service.dart';
 import 'package:clinical_examination/core/di/service_locator.dart';
 import 'package:clinical_examination/features/settings/presentation/cubit/theme_cubit.dart';
@@ -22,19 +22,32 @@ Future<void> main() async {
   }
 
   await configureDependencies(supabaseClient: supabaseClient);
-  await sl<ContentSeeder>().seed();
   await sl<ThemeCubit>().load();
 
-  // Pull newer remote bundles in the background without blocking offline launch.
-  unawaited(
-    sl<ContentSyncService>().syncFromRemote().then(
-      (result) => result.fold(
-        onSuccess: (_) {},
-        onFailure: (failure) =>
-            debugPrint('Background content sync failed: ${failure.message}'),
+  final hasLocalCache =
+      await sl<ContentBundleRegistry>().hasAnyInstalledBundles();
+  if (!hasLocalCache) {
+    // First visit: fetch initial content from Supabase into local Drift cache
+    // before rendering so the student never sees an empty flash.
+    final result = await sl<ContentSyncService>().syncFromRemote();
+    result.fold(
+      onSuccess: (_) {},
+      onFailure: (failure) =>
+          debugPrint('Initial content sync failed: ${failure.message}'),
+    );
+  } else {
+    // Already cached locally: launch offline-first immediately and sync any
+    // newer bundle versions in the background.
+    unawaited(
+      sl<ContentSyncService>().syncFromRemote().then(
+        (result) => result.fold(
+          onSuccess: (_) {},
+          onFailure: (failure) =>
+              debugPrint('Background content sync failed: ${failure.message}'),
+        ),
       ),
-    ),
-  );
+    );
+  }
 
   runApp(const ClinicalExaminationApp());
 }

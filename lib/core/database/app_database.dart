@@ -7,6 +7,7 @@ import 'package:clinical_examination/core/database/tables/content_tables.dart';
 import 'package:clinical_examination/core/database/tables/student_tables.dart';
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
+import 'package:flutter/foundation.dart';
 
 part 'app_database.g.dart';
 
@@ -32,13 +33,21 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   /// Opens the on-device database file (SQLite on mobile/desktop, WASM +
-  /// IndexedDB on Flutter Web).
+  /// OPFS / IndexedDB on Flutter Web).
   factory AppDatabase.open() => AppDatabase(
         driftDatabase(
           name: AppConstants.databaseName,
           web: DriftWebOptions(
             sqlite3Wasm: Uri.parse('sqlite3.wasm'),
             driftWorker: Uri.parse('drift_worker.js'),
+            onResult: (result) {
+              if (result.missingFeatures.isNotEmpty) {
+                debugPrint(
+                  'Drift Web using ${result.chosenImplementation}; '
+                  'missing browser features: ${result.missingFeatures}',
+                );
+              }
+            },
           ),
         ),
       );

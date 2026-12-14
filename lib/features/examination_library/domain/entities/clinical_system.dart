@@ -10,6 +10,5 @@ abstract class ClinicalSystem with _$ClinicalSystem {
     required String summary,
     required String iconKey,
     required int examinationCount,
-    DateTime? lastUpdatedAt,
   }) = _ClinicalSystem;
 }

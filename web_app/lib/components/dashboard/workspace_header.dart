@@ -16,22 +16,9 @@ class WorkspaceHeader extends StatelessComponent {
   final DashboardController controller;
   final ClinicalBundle bundle;
 
-  String _formatUpdated(DateTime dt) {
-    const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-    ];
-    final local = dt.toLocal();
-    final hour12 = local.hour % 12 == 0 ? 12 : local.hour % 12;
-    final minute = local.minute.toString().padLeft(2, '0');
-    final period = local.hour >= 12 ? 'PM' : 'AM';
-    return '${months[local.month - 1]} ${local.day}, ${local.year} · $hour12:$minute $period';
-  }
-
   @override
   Component build(BuildContext context) {
     final isDirty = controller.isBundleDirty(bundle.id);
-    final updatedAt = bundle.updatedAt;
     final publishLabel = controller.isPublishing
         ? 'Publishing...'
         : (controller.isConnectedToSupabase
@@ -43,14 +30,8 @@ class WorkspaceHeader extends StatelessComponent {
         div([
           div(classes: 'eyebrow', [.text(bundle.id)]),
           h1([.text('${bundle.systems.first.name} (v${bundle.version})')]),
-          div(classes: 'chips', [
-            if (updatedAt != null)
-              span(classes: 'chip', [
-                .text('Last updated: ${_formatUpdated(updatedAt)}'),
-              ]),
-            if (isDirty)
-              span(classes: 'chip chip-warn', [.text('Unsaved changes')]),
-          ]),
+          if (isDirty)
+            span(classes: 'chip chip-warn', [.text('Unsaved changes')]),
         ]),
         div(classes: 'row-actions', [
           button(

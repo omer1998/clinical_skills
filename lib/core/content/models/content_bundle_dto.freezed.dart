@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ContentBundleDto {
 
- String get id; int get version; DateTime? get updatedAt; List<ClinicalSystemDto> get systems; List<ExaminationDto> get examinations; List<ClinicalSignDto> get clinicalSigns;
+ String get id; int get version; List<ClinicalSystemDto> get systems; List<ExaminationDto> get examinations; List<ClinicalSignDto> get clinicalSigns;
 /// Create a copy of ContentBundleDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -29,16 +29,16 @@ $ContentBundleDtoCopyWith<ContentBundleDto> get copyWith => _$ContentBundleDtoCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ContentBundleDto&&(identical(other.id, id) || other.id == id)&&(identical(other.version, version) || other.version == version)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&const DeepCollectionEquality().equals(other.systems, systems)&&const DeepCollectionEquality().equals(other.examinations, examinations)&&const DeepCollectionEquality().equals(other.clinicalSigns, clinicalSigns));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ContentBundleDto&&(identical(other.id, id) || other.id == id)&&(identical(other.version, version) || other.version == version)&&const DeepCollectionEquality().equals(other.systems, systems)&&const DeepCollectionEquality().equals(other.examinations, examinations)&&const DeepCollectionEquality().equals(other.clinicalSigns, clinicalSigns));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,version,updatedAt,const DeepCollectionEquality().hash(systems),const DeepCollectionEquality().hash(examinations),const DeepCollectionEquality().hash(clinicalSigns));
+int get hashCode => Object.hash(runtimeType,id,version,const DeepCollectionEquality().hash(systems),const DeepCollectionEquality().hash(examinations),const DeepCollectionEquality().hash(clinicalSigns));
 
 @override
 String toString() {
-  return 'ContentBundleDto(id: $id, version: $version, updatedAt: $updatedAt, systems: $systems, examinations: $examinations, clinicalSigns: $clinicalSigns)';
+  return 'ContentBundleDto(id: $id, version: $version, systems: $systems, examinations: $examinations, clinicalSigns: $clinicalSigns)';
 }
 
 
@@ -49,7 +49,7 @@ abstract mixin class $ContentBundleDtoCopyWith<$Res>  {
   factory $ContentBundleDtoCopyWith(ContentBundleDto value, $Res Function(ContentBundleDto) _then) = _$ContentBundleDtoCopyWithImpl;
 @useResult
 $Res call({
- String id, int version, DateTime? updatedAt, List<ClinicalSystemDto> systems, List<ExaminationDto> examinations, List<ClinicalSignDto> clinicalSigns
+ String id, int version, List<ClinicalSystemDto> systems, List<ExaminationDto> examinations, List<ClinicalSignDto> clinicalSigns
 });
 
 
@@ -66,12 +66,11 @@ class _$ContentBundleDtoCopyWithImpl<$Res>
 
 /// Create a copy of ContentBundleDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? version = null,Object? updatedAt = freezed,Object? systems = null,Object? examinations = null,Object? clinicalSigns = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? version = null,Object? systems = null,Object? examinations = null,Object? clinicalSigns = null,}) {
   return _then(ContentBundleDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
-as int,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,systems: null == systems ? _self.systems : systems // ignore: cast_nullable_to_non_nullable
+as int,systems: null == systems ? _self.systems : systems // ignore: cast_nullable_to_non_nullable
 as List<ClinicalSystemDto>,examinations: null == examinations ? _self.examinations : examinations // ignore: cast_nullable_to_non_nullable
 as List<ExaminationDto>,clinicalSigns: null == clinicalSigns ? _self.clinicalSigns : clinicalSigns // ignore: cast_nullable_to_non_nullable
 as List<ClinicalSignDto>,
@@ -159,10 +158,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  int version,  DateTime? updatedAt,  List<ClinicalSystemDto> systems,  List<ExaminationDto> examinations,  List<ClinicalSignDto> clinicalSigns)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  int version,  List<ClinicalSystemDto> systems,  List<ExaminationDto> examinations,  List<ClinicalSignDto> clinicalSigns)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ContentBundleDto() when $default != null:
-return $default(_that.id,_that.version,_that.updatedAt,_that.systems,_that.examinations,_that.clinicalSigns);case _:
+return $default(_that.id,_that.version,_that.systems,_that.examinations,_that.clinicalSigns);case _:
   return orElse();
 
 }
@@ -180,10 +179,10 @@ return $default(_that.id,_that.version,_that.updatedAt,_that.systems,_that.exami
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  int version,  DateTime? updatedAt,  List<ClinicalSystemDto> systems,  List<ExaminationDto> examinations,  List<ClinicalSignDto> clinicalSigns)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  int version,  List<ClinicalSystemDto> systems,  List<ExaminationDto> examinations,  List<ClinicalSignDto> clinicalSigns)  $default,) {final _that = this;
 switch (_that) {
 case _ContentBundleDto():
-return $default(_that.id,_that.version,_that.updatedAt,_that.systems,_that.examinations,_that.clinicalSigns);case _:
+return $default(_that.id,_that.version,_that.systems,_that.examinations,_that.clinicalSigns);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -200,10 +199,10 @@ return $default(_that.id,_that.version,_that.updatedAt,_that.systems,_that.exami
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  int version,  DateTime? updatedAt,  List<ClinicalSystemDto> systems,  List<ExaminationDto> examinations,  List<ClinicalSignDto> clinicalSigns)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  int version,  List<ClinicalSystemDto> systems,  List<ExaminationDto> examinations,  List<ClinicalSignDto> clinicalSigns)?  $default,) {final _that = this;
 switch (_that) {
 case _ContentBundleDto() when $default != null:
-return $default(_that.id,_that.version,_that.updatedAt,_that.systems,_that.examinations,_that.clinicalSigns);case _:
+return $default(_that.id,_that.version,_that.systems,_that.examinations,_that.clinicalSigns);case _:
   return null;
 
 }
@@ -215,12 +214,11 @@ return $default(_that.id,_that.version,_that.updatedAt,_that.systems,_that.exami
 @JsonSerializable()
 
 class _ContentBundleDto implements ContentBundleDto {
-  const _ContentBundleDto({required this.id, required this.version, this.updatedAt,  List<ClinicalSystemDto> systems = const <ClinicalSystemDto>[],  List<ExaminationDto> examinations = const <ExaminationDto>[],  List<ClinicalSignDto> clinicalSigns = const <ClinicalSignDto>[]}): _systems = systems,_examinations = examinations,_clinicalSigns = clinicalSigns;
+  const _ContentBundleDto({required this.id, required this.version,  List<ClinicalSystemDto> systems = const <ClinicalSystemDto>[],  List<ExaminationDto> examinations = const <ExaminationDto>[],  List<ClinicalSignDto> clinicalSigns = const <ClinicalSignDto>[]}): _systems = systems,_examinations = examinations,_clinicalSigns = clinicalSigns;
   factory _ContentBundleDto.fromJson(Map<String, dynamic> json) => _$ContentBundleDtoFromJson(json);
 
 @override final  String id;
 @override final  int version;
-@override final  DateTime? updatedAt;
  final  List<ClinicalSystemDto> _systems;
 @override@JsonKey() List<ClinicalSystemDto> get systems {
   if (_systems is EqualUnmodifiableListView) return _systems;
@@ -256,16 +254,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ContentBundleDto&&(identical(other.id, id) || other.id == id)&&(identical(other.version, version) || other.version == version)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&const DeepCollectionEquality().equals(other._systems, _systems)&&const DeepCollectionEquality().equals(other._examinations, _examinations)&&const DeepCollectionEquality().equals(other._clinicalSigns, _clinicalSigns));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ContentBundleDto&&(identical(other.id, id) || other.id == id)&&(identical(other.version, version) || other.version == version)&&const DeepCollectionEquality().equals(other._systems, _systems)&&const DeepCollectionEquality().equals(other._examinations, _examinations)&&const DeepCollectionEquality().equals(other._clinicalSigns, _clinicalSigns));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,version,updatedAt,const DeepCollectionEquality().hash(_systems),const DeepCollectionEquality().hash(_examinations),const DeepCollectionEquality().hash(_clinicalSigns));
+int get hashCode => Object.hash(runtimeType,id,version,const DeepCollectionEquality().hash(_systems),const DeepCollectionEquality().hash(_examinations),const DeepCollectionEquality().hash(_clinicalSigns));
 
 @override
 String toString() {
-  return 'ContentBundleDto(id: $id, version: $version, updatedAt: $updatedAt, systems: $systems, examinations: $examinations, clinicalSigns: $clinicalSigns)';
+  return 'ContentBundleDto(id: $id, version: $version, systems: $systems, examinations: $examinations, clinicalSigns: $clinicalSigns)';
 }
 
 
@@ -276,7 +274,7 @@ abstract mixin class _$ContentBundleDtoCopyWith<$Res> implements $ContentBundleD
   factory _$ContentBundleDtoCopyWith(_ContentBundleDto value, $Res Function(_ContentBundleDto) _then) = __$ContentBundleDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String id, int version, DateTime? updatedAt, List<ClinicalSystemDto> systems, List<ExaminationDto> examinations, List<ClinicalSignDto> clinicalSigns
+ String id, int version, List<ClinicalSystemDto> systems, List<ExaminationDto> examinations, List<ClinicalSignDto> clinicalSigns
 });
 
 
@@ -293,12 +291,11 @@ class __$ContentBundleDtoCopyWithImpl<$Res>
 
 /// Create a copy of ContentBundleDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? version = null,Object? updatedAt = freezed,Object? systems = null,Object? examinations = null,Object? clinicalSigns = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? version = null,Object? systems = null,Object? examinations = null,Object? clinicalSigns = null,}) {
   return _then(_ContentBundleDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
-as int,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,systems: null == systems ? _self._systems : systems // ignore: cast_nullable_to_non_nullable
+as int,systems: null == systems ? _self._systems : systems // ignore: cast_nullable_to_non_nullable
 as List<ClinicalSystemDto>,examinations: null == examinations ? _self._examinations : examinations // ignore: cast_nullable_to_non_nullable
 as List<ExaminationDto>,clinicalSigns: null == clinicalSigns ? _self._clinicalSigns : clinicalSigns // ignore: cast_nullable_to_non_nullable
 as List<ClinicalSignDto>,

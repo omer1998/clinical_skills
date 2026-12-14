@@ -1,17 +1,15 @@
 import 'package:clinical_examination/core/content/models/content_bundle_dto.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// Lightweight version & timestamp metadata for a remote content bundle (no payload).
+/// Lightweight version metadata for a remote content bundle (no payload).
 class RemoteBundleManifestEntry {
   const RemoteBundleManifestEntry({
     required this.id,
     required this.version,
-    this.updatedAt,
   });
 
   final String id;
   final int version;
-  final DateTime? updatedAt;
 }
 
 /// Remote source supporting 2-step manifest sync: fetch tiny `(id, version)`
@@ -31,17 +29,13 @@ class SupabaseContentBundleSource implements RemoteContentBundleSource {
 
   @override
   Future<List<RemoteBundleManifestEntry>> fetchManifest() async {
-    final rows =
-        await _client.from('content_bundles').select('id, version, updated_at');
+    final rows = await _client.from('content_bundles').select('id, version');
     return (rows as List<dynamic>)
         .cast<Map<String, dynamic>>()
         .map(
           (row) => RemoteBundleManifestEntry(
             id: row['id'] as String,
             version: (row['version'] as num).toInt(),
-            updatedAt: row['updated_at'] is String
-                ? DateTime.tryParse(row['updated_at'] as String)
-                : null,
           ),
         )
         .toList(growable: false);
@@ -53,7 +47,7 @@ class SupabaseContentBundleSource implements RemoteContentBundleSource {
 
     final rows = await _client
         .from('content_bundles')
-        .select('id, version, updated_at, payload')
+        .select('id, version, payload')
         .inFilter('id', ids);
 
     final bundles = <ContentBundleDto>[];
@@ -61,12 +55,9 @@ class SupabaseContentBundleSource implements RemoteContentBundleSource {
       final payload = Map<String, dynamic>.from(
         row['payload'] as Map<String, dynamic>,
       );
-      // Ensure the authoritative table id, version & timestamp win over payload metadata.
+      // Ensure the authoritative table id & version win over stale payload metadata.
       payload['id'] = row['id'];
       payload['version'] = row['version'];
-      if (row['updated_at'] != null) {
-        payload['updatedAt'] = row['updated_at'];
-      }
       bundles.add(ContentBundleDto.fromJson(payload));
     }
     return bundles;

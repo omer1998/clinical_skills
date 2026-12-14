@@ -13,7 +13,6 @@ abstract class ContentBundleDto with _$ContentBundleDto {
   const factory ContentBundleDto({
     required String id,
     required int version,
-    DateTime? updatedAt,
     @Default(<ClinicalSystemDto>[]) List<ClinicalSystemDto> systems,
     @Default(<ExaminationDto>[]) List<ExaminationDto> examinations,
     @Default(<ClinicalSignDto>[]) List<ClinicalSignDto> clinicalSigns,

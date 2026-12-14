@@ -2,7 +2,6 @@ import 'package:clinical_examination/core/constants/app_spacing.dart';
 import 'package:clinical_examination/core/extensions/context_extensions.dart';
 import 'package:clinical_examination/core/routing/app_routes.dart';
 import 'package:clinical_examination/core/state/view_state.dart';
-import 'package:clinical_examination/core/utils/date_formatter.dart';
 import 'package:clinical_examination/core/widgets/responsive_center.dart';
 import 'package:clinical_examination/core/widgets/section_header.dart';
 import 'package:clinical_examination/core/widgets/view_state_view.dart';
@@ -50,26 +49,6 @@ class SystemDetailPage extends StatelessWidget {
                 catalogue.system.summary,
                 style: context.textTheme.bodyLarge,
               ),
-              if (catalogue.system.lastUpdatedAt != null) ...[
-                const SizedBox(height: AppSpacing.sm),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.update,
-                      size: 16,
-                      color: context.colors.secondary,
-                    ),
-                    const SizedBox(width: AppSpacing.xs),
-                    Text(
-                      'Last updated: '
-                      '${formatDateTimeShort(catalogue.system.lastUpdatedAt!)}',
-                      style: context.textTheme.labelMedium?.copyWith(
-                        color: context.colors.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
               const SizedBox(height: AppSpacing.xl),
               if (catalogue.comprehensiveExaminations.isNotEmpty) ...[
                 const SectionHeader(

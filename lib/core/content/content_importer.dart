@@ -45,6 +45,33 @@ class ContentImporter {
     });
   }
 
+  /// Removes a clinical system and all its examinations/signs/media from the
+  /// local Drift cache when that bundle has been deleted in Supabase.
+  /// Student tables are never touched.
+  Future<void> deleteBundleSystem(String bundleId) {
+    const prefix = 'bundle.';
+    final systemId = bundleId.startsWith(prefix)
+        ? bundleId.substring(prefix.length)
+        : bundleId;
+
+    return _db.transaction(() async {
+      await _pruneRemovedExaminations(
+        systemIds: {systemId},
+        keepExaminationIds: const {},
+      );
+      await _pruneRemovedClinicalSigns(
+        systemIds: {systemId},
+        keepSignIds: const {},
+      );
+      await (_db.delete(_db.clinicalSystems)
+            ..where((sys) => sys.id.equals(systemId)))
+          .go();
+      await (_db.delete(_db.contentBundles)
+            ..where((row) => row.id.equals(bundleId)))
+          .go();
+    });
+  }
+
   Future<void> _pruneRemovedExaminations({
     required Set<String> systemIds,
     required Set<String> keepExaminationIds,
