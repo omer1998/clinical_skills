@@ -1,6 +1,5 @@
 import 'package:clinical_examination/core/constants/app_spacing.dart';
 import 'package:clinical_examination/core/extensions/context_extensions.dart';
-import 'package:clinical_examination/core/utils/date_formatter.dart';
 import 'package:clinical_examination/core/widgets/app_card.dart';
 import 'package:clinical_examination/features/examination_library/domain/entities/clinical_system.dart';
 import 'package:clinical_examination/features/examination_library/presentation/widgets/system_icon_mapper.dart';
@@ -53,36 +52,11 @@ class SystemCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: AppSpacing.sm),
-                Wrap(
-                  spacing: AppSpacing.md,
-                  runSpacing: AppSpacing.xs,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    Text(
-                      countLabel,
-                      style: context.textTheme.labelMedium?.copyWith(
-                        color: context.colors.secondary,
-                      ),
-                    ),
-                    if (system.lastUpdatedAt != null)
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.update,
-                            size: 14,
-                            color: context.colors.onSurfaceVariant,
-                          ),
-                          const SizedBox(width: 4),
-                          Text(
-                            'Updated ${formatDateTimeShort(system.lastUpdatedAt!)}',
-                            style: context.textTheme.labelSmall?.copyWith(
-                              color: context.colors.onSurfaceVariant,
-                            ),
-                          ),
-                        ],
-                      ),
-                  ],
+                Text(
+                  countLabel,
+                  style: context.textTheme.labelMedium?.copyWith(
+                    color: context.colors.secondary,
+                  ),
                 ),
               ],
             ),

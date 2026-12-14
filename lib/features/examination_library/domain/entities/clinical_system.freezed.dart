@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ClinicalSystem {
 
- String get id; String get name; String get summary; String get iconKey; int get examinationCount; DateTime? get lastUpdatedAt;
+ String get id; String get name; String get summary; String get iconKey; int get examinationCount;
 /// Create a copy of ClinicalSystem
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -26,16 +26,16 @@ $ClinicalSystemCopyWith<ClinicalSystem> get copyWith => _$ClinicalSystemCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ClinicalSystem&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.iconKey, iconKey) || other.iconKey == iconKey)&&(identical(other.examinationCount, examinationCount) || other.examinationCount == examinationCount)&&(identical(other.lastUpdatedAt, lastUpdatedAt) || other.lastUpdatedAt == lastUpdatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ClinicalSystem&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.iconKey, iconKey) || other.iconKey == iconKey)&&(identical(other.examinationCount, examinationCount) || other.examinationCount == examinationCount));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,name,summary,iconKey,examinationCount,lastUpdatedAt);
+int get hashCode => Object.hash(runtimeType,id,name,summary,iconKey,examinationCount);
 
 @override
 String toString() {
-  return 'ClinicalSystem(id: $id, name: $name, summary: $summary, iconKey: $iconKey, examinationCount: $examinationCount, lastUpdatedAt: $lastUpdatedAt)';
+  return 'ClinicalSystem(id: $id, name: $name, summary: $summary, iconKey: $iconKey, examinationCount: $examinationCount)';
 }
 
 
@@ -46,7 +46,7 @@ abstract mixin class $ClinicalSystemCopyWith<$Res>  {
   factory $ClinicalSystemCopyWith(ClinicalSystem value, $Res Function(ClinicalSystem) _then) = _$ClinicalSystemCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, String summary, String iconKey, int examinationCount, DateTime? lastUpdatedAt
+ String id, String name, String summary, String iconKey, int examinationCount
 });
 
 
@@ -63,15 +63,14 @@ class _$ClinicalSystemCopyWithImpl<$Res>
 
 /// Create a copy of ClinicalSystem
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? summary = null,Object? iconKey = null,Object? examinationCount = null,Object? lastUpdatedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? summary = null,Object? iconKey = null,Object? examinationCount = null,}) {
   return _then(ClinicalSystem(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as String,iconKey: null == iconKey ? _self.iconKey : iconKey // ignore: cast_nullable_to_non_nullable
 as String,examinationCount: null == examinationCount ? _self.examinationCount : examinationCount // ignore: cast_nullable_to_non_nullable
-as int,lastUpdatedAt: freezed == lastUpdatedAt ? _self.lastUpdatedAt : lastUpdatedAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,
+as int,
   ));
 }
 
@@ -156,10 +155,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String summary,  String iconKey,  int examinationCount,  DateTime? lastUpdatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String summary,  String iconKey,  int examinationCount)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ClinicalSystem() when $default != null:
-return $default(_that.id,_that.name,_that.summary,_that.iconKey,_that.examinationCount,_that.lastUpdatedAt);case _:
+return $default(_that.id,_that.name,_that.summary,_that.iconKey,_that.examinationCount);case _:
   return orElse();
 
 }
@@ -177,10 +176,10 @@ return $default(_that.id,_that.name,_that.summary,_that.iconKey,_that.examinatio
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String summary,  String iconKey,  int examinationCount,  DateTime? lastUpdatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String summary,  String iconKey,  int examinationCount)  $default,) {final _that = this;
 switch (_that) {
 case _ClinicalSystem():
-return $default(_that.id,_that.name,_that.summary,_that.iconKey,_that.examinationCount,_that.lastUpdatedAt);case _:
+return $default(_that.id,_that.name,_that.summary,_that.iconKey,_that.examinationCount);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -197,10 +196,10 @@ return $default(_that.id,_that.name,_that.summary,_that.iconKey,_that.examinatio
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String summary,  String iconKey,  int examinationCount,  DateTime? lastUpdatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String summary,  String iconKey,  int examinationCount)?  $default,) {final _that = this;
 switch (_that) {
 case _ClinicalSystem() when $default != null:
-return $default(_that.id,_that.name,_that.summary,_that.iconKey,_that.examinationCount,_that.lastUpdatedAt);case _:
+return $default(_that.id,_that.name,_that.summary,_that.iconKey,_that.examinationCount);case _:
   return null;
 
 }
@@ -212,7 +211,7 @@ return $default(_that.id,_that.name,_that.summary,_that.iconKey,_that.examinatio
 
 
 class _ClinicalSystem implements ClinicalSystem {
-  const _ClinicalSystem({required this.id, required this.name, required this.summary, required this.iconKey, required this.examinationCount, this.lastUpdatedAt});
+  const _ClinicalSystem({required this.id, required this.name, required this.summary, required this.iconKey, required this.examinationCount});
   
 
 @override final  String id;
@@ -220,7 +219,6 @@ class _ClinicalSystem implements ClinicalSystem {
 @override final  String summary;
 @override final  String iconKey;
 @override final  int examinationCount;
-@override final  DateTime? lastUpdatedAt;
 
 /// Create a copy of ClinicalSystem
 /// with the given fields replaced by the non-null parameter values.
@@ -232,16 +230,16 @@ _$ClinicalSystemCopyWith<_ClinicalSystem> get copyWith => __$ClinicalSystemCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ClinicalSystem&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.iconKey, iconKey) || other.iconKey == iconKey)&&(identical(other.examinationCount, examinationCount) || other.examinationCount == examinationCount)&&(identical(other.lastUpdatedAt, lastUpdatedAt) || other.lastUpdatedAt == lastUpdatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ClinicalSystem&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.iconKey, iconKey) || other.iconKey == iconKey)&&(identical(other.examinationCount, examinationCount) || other.examinationCount == examinationCount));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,name,summary,iconKey,examinationCount,lastUpdatedAt);
+int get hashCode => Object.hash(runtimeType,id,name,summary,iconKey,examinationCount);
 
 @override
 String toString() {
-  return 'ClinicalSystem(id: $id, name: $name, summary: $summary, iconKey: $iconKey, examinationCount: $examinationCount, lastUpdatedAt: $lastUpdatedAt)';
+  return 'ClinicalSystem(id: $id, name: $name, summary: $summary, iconKey: $iconKey, examinationCount: $examinationCount)';
 }
 
 
@@ -252,7 +250,7 @@ abstract mixin class _$ClinicalSystemCopyWith<$Res> implements $ClinicalSystemCo
   factory _$ClinicalSystemCopyWith(_ClinicalSystem value, $Res Function(_ClinicalSystem) _then) = __$ClinicalSystemCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name, String summary, String iconKey, int examinationCount, DateTime? lastUpdatedAt
+ String id, String name, String summary, String iconKey, int examinationCount
 });
 
 
@@ -269,15 +267,14 @@ class __$ClinicalSystemCopyWithImpl<$Res>
 
 /// Create a copy of ClinicalSystem
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? summary = null,Object? iconKey = null,Object? examinationCount = null,Object? lastUpdatedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? summary = null,Object? iconKey = null,Object? examinationCount = null,}) {
   return _then(_ClinicalSystem(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as String,iconKey: null == iconKey ? _self.iconKey : iconKey // ignore: cast_nullable_to_non_nullable
 as String,examinationCount: null == examinationCount ? _self.examinationCount : examinationCount // ignore: cast_nullable_to_non_nullable
-as int,lastUpdatedAt: freezed == lastUpdatedAt ? _self.lastUpdatedAt : lastUpdatedAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,
+as int,
   ));
 }
 

@@ -1,9 +1,7 @@
-import 'package:clinical_examination/core/constants/app_constants.dart';
 import 'package:clinical_examination/core/content/content_bundle_registry.dart';
-import 'package:clinical_examination/core/content/content_bundle_source.dart';
 import 'package:clinical_examination/core/content/content_importer.dart';
-import 'package:clinical_examination/core/content/content_seeder.dart';
 import 'package:clinical_examination/core/content/content_sync_service.dart';
+import 'package:clinical_examination/core/content/supabase_content_bundle_source.dart';
 import 'package:clinical_examination/core/database/app_database.dart';
 import 'package:clinical_examination/core/utils/app_clock.dart';
 import 'package:clinical_examination/features/auth/data/repositories/supabase_auth_repository.dart';
@@ -42,7 +40,6 @@ import 'package:clinical_examination/features/settings/data/datasources/settings
 import 'package:clinical_examination/features/settings/data/repositories/settings_repository_impl.dart';
 import 'package:clinical_examination/features/settings/domain/repositories/settings_repository.dart';
 import 'package:clinical_examination/features/settings/presentation/cubit/theme_cubit.dart';
-import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -52,7 +49,7 @@ final GetIt sl = GetIt.instance;
 Future<void> configureDependencies({
   AppDatabase? database,
   AppClock clock = const AppClock(),
-  ContentBundleSource? contentBundleSource,
+  RemoteContentBundleSource? remoteContentBundleSource,
   SupabaseClient? supabaseClient,
 }) async {
   await sl.reset();
@@ -63,27 +60,12 @@ Future<void> configureDependencies({
     database ?? AppDatabase.open(),
     dispose: (db) => db.close(),
   );
-  sl.registerLazySingleton<ContentBundleSource>(
-    () =>
-        contentBundleSource ??
-        AssetContentBundleSource(
-          assetBundle: rootBundle,
-          assetPaths: AppConstants.bundledContentAssets,
-        ),
-  );
   sl.registerLazySingleton(() => ContentImporter(sl()));
   sl.registerLazySingleton(() => ContentBundleRegistry(sl()));
   sl.registerLazySingleton(
-    () => ContentSeeder(
-      source: sl(),
-      importer: sl(),
-      registry: sl(),
-      clock: sl(),
-    ),
-  );
-  sl.registerLazySingleton(
     () => ContentSyncService(
       client: supabaseClient,
+      remoteSource: remoteContentBundleSource,
       importer: sl(),
       registry: sl(),
       clock: sl(),

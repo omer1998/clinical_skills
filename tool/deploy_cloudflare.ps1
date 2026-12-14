@@ -44,7 +44,7 @@ Push-Location $rootDir
 try {
   if ($Only -eq 'all' -or $Only -eq 'student') {
     Invoke-Checked 'Build Flutter Student Web App (Wasm release)' {
-      flutter build web --wasm --release `
+      flutter build web --wasm --release --pwa-strategy=none `
         "--dart-define=SUPABASE_URL=$SupabaseUrl" `
         "--dart-define=SUPABASE_ANON_KEY=$SupabaseAnonKey"
     }

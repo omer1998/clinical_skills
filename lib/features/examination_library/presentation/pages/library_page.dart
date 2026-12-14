@@ -1,4 +1,6 @@
 import 'package:clinical_examination/core/constants/app_spacing.dart';
+import 'package:clinical_examination/core/content/content_sync_service.dart';
+import 'package:clinical_examination/core/di/service_locator.dart';
 import 'package:clinical_examination/core/extensions/context_extensions.dart';
 import 'package:clinical_examination/core/routing/app_routes.dart';
 import 'package:clinical_examination/core/state/view_state.dart';
@@ -39,10 +41,16 @@ class _LibraryPageState extends State<LibraryPage> {
         builder: (context, state) {
           return ViewStateView<LibraryData>(
             state: state,
-            onRetry: () => context.read<LibraryCubit>().load(),
-            emptyTitle: 'No clinical systems available',
+            onRetry: () async {
+              await sl<ContentSyncService>().syncFromRemote();
+              if (context.mounted) {
+                await context.read<LibraryCubit>().load();
+              }
+            },
+            emptyTitle: 'No clinical systems cached yet',
             emptyMessage:
-                'Bundled clinical examination modules could not be found.',
+                'Connect to the internet to download clinical examination '
+                'modules from Supabase.',
             builder: (context, data) => _buildContent(context, data),
           );
         },

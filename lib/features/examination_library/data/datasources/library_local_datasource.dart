@@ -26,8 +26,6 @@ class LibraryLocalDatasource {
       );
     }
 
-    final updatedBySystem = await _fetchUpdatedAtBySystem();
-
     return systems
         .map(
           (row) => ClinicalSystem(
@@ -36,7 +34,6 @@ class LibraryLocalDatasource {
             summary: row.summary,
             iconKey: row.iconKey,
             examinationCount: countsBySystem[row.id] ?? 0,
-            lastUpdatedAt: updatedBySystem[row.id],
           ),
         )
         .toList();
@@ -53,9 +50,6 @@ class LibraryLocalDatasource {
     final exams = await (_db.select(_db.examinations)
           ..where((exam) => exam.systemId.equals(systemId)))
         .get();
-    final bundle = await (_db.select(_db.contentBundles)
-          ..where((b) => b.id.equals('bundle.$systemId')))
-        .getSingleOrNull();
 
     return ClinicalSystem(
       id: row.id,
@@ -63,21 +57,7 @@ class LibraryLocalDatasource {
       summary: row.summary,
       iconKey: row.iconKey,
       examinationCount: exams.length,
-      lastUpdatedAt: bundle?.importedAt,
     );
-  }
-
-  Future<Map<String, DateTime>> _fetchUpdatedAtBySystem() async {
-    final bundles = await _db.select(_db.contentBundles).get();
-    final map = <String, DateTime>{};
-    for (final bundle in bundles) {
-      const prefix = 'bundle.';
-      final systemId = bundle.id.startsWith(prefix)
-          ? bundle.id.substring(prefix.length)
-          : bundle.id;
-      map[systemId] = bundle.importedAt;
-    }
-    return map;
   }
 
   Future<List<ExaminationSummary>> fetchSystemExaminations(

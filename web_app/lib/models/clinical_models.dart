@@ -10,22 +10,18 @@ class ClinicalBundle {
     required this.systems,
     required this.examinations,
     required this.clinicalSigns,
-    this.updatedAt,
   });
 
   final String id;
   int version;
-  DateTime? updatedAt;
   final List<ClinicalSystem> systems;
   final List<ClinicalExamination> examinations;
   final List<ClinicalSign> clinicalSigns;
 
   factory ClinicalBundle.fromJson(Map<String, dynamic> json) {
-    final rawUpdated = json['updatedAt'] as String?;
     return ClinicalBundle(
       id: json['id'] as String,
       version: (json['version'] as num?)?.toInt() ?? 1,
-      updatedAt: rawUpdated != null ? DateTime.tryParse(rawUpdated) : null,
       systems: ((json['systems'] as List?) ?? const [])
           .cast<Map<String, dynamic>>()
           .map(ClinicalSystem.fromJson)

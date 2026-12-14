@@ -1,11 +1,5 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:clinical_examination/app.dart';
-import 'package:clinical_examination/core/constants/app_constants.dart';
-import 'package:clinical_examination/core/content/content_bundle_source.dart';
-import 'package:clinical_examination/core/content/content_seeder.dart';
-import 'package:clinical_examination/core/content/models/content_bundle_dto.dart';
+import 'package:clinical_examination/core/content/content_sync_service.dart';
 import 'package:clinical_examination/core/database/app_database.dart';
 import 'package:clinical_examination/core/di/service_locator.dart';
 import 'package:clinical_examination/features/settings/presentation/cubit/theme_cubit.dart';
@@ -13,27 +7,15 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-class _FileBundleSource implements ContentBundleSource {
-  @override
-  Future<List<ContentBundleDto>> loadBundles() async {
-    final bundles = <ContentBundleDto>[];
-    for (final path in AppConstants.bundledContentAssets) {
-      final raw = await File(path).readAsString();
-      bundles.add(
-        ContentBundleDto.fromJson(jsonDecode(raw) as Map<String, dynamic>),
-      );
-    }
-    return bundles;
-  }
-}
+import 'fixtures/sample_bundles.dart';
 
 void main() {
   setUp(() async {
     await configureDependencies(
       database: AppDatabase(NativeDatabase.memory()),
-      contentBundleSource: _FileBundleSource(),
+      remoteContentBundleSource: FakeRemoteBundleSource(buildSampleBundles()),
     );
-    await sl<ContentSeeder>().seed();
+    await sl<ContentSyncService>().syncFromRemote();
     await sl<ThemeCubit>().load();
   });
 
