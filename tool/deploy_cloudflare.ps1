@@ -9,8 +9,8 @@
 
   # Build and deploy both apps
   .\tool\deploy_cloudflare.ps1 `
-    -SupabaseUrl "https://thystkoilyitmstdozja.supabase.co" `
-    -SupabaseAnonKey "sb_publishable_DfhDPLXnWm3PSZuFRvkhgg_0iYL2zFu"
+    -SupabaseUrl "" `
+    -SupabaseAnonKey ""
 #>
 param(
   [Parameter(Mandatory = $true)]

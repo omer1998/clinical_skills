@@ -7,7 +7,7 @@ abstract final class SupabaseConfig {
 
   static const String anonKey = String.fromEnvironment(
     'SUPABASE_ANON_KEY',
-    defaultValue: 'sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH',
+    defaultValue: '',
   );
 
   static const String mediaBucket = 'clinical-media';
