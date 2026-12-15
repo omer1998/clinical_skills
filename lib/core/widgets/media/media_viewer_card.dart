@@ -1,9 +1,9 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:clinical_examination/core/constants/app_spacing.dart';
 import 'package:clinical_examination/core/content/content_enums.dart';
 import 'package:clinical_examination/core/content/models/media_item.dart';
 import 'package:clinical_examination/core/extensions/context_extensions.dart';
 import 'package:clinical_examination/core/utils/youtube_utils.dart';
+import 'package:clinical_examination/core/widgets/media/clinical_illustration_image.dart';
 import 'package:clinical_examination/core/widgets/media/full_screen_image_viewer.dart';
 import 'package:clinical_examination/core/widgets/media/inline_video_player.dart';
 import 'package:clinical_examination/core/widgets/media/interactive_guide_card.dart';
@@ -157,27 +157,13 @@ class _IllustrationFrame extends StatelessWidget {
                   border: Border.all(color: context.colors.outline),
                   borderRadius: BorderRadius.circular(AppRadius.md),
                 ),
-                child: media.assetPath != null
-                    ? Image.asset(
-                        media.assetPath!,
-                        fit: BoxFit.contain,
-                        errorBuilder: (context, error, stackTrace) =>
-                            MediaPlaceholder(
-                          type: media.type,
-                          title: media.title,
-                        ),
-                      )
-                    : CachedNetworkImage(
-                        imageUrl: media.remoteUrl!,
-                        fit: BoxFit.contain,
-                        placeholder: (context, url) => const Center(
-                          child: CircularProgressIndicator(),
-                        ),
-                        errorWidget: (context, url, error) => MediaPlaceholder(
-                          type: media.type,
-                          title: media.title,
-                        ),
-                      ),
+                child: ClinicalIllustrationImage(
+                  media: media,
+                  errorWidget: MediaPlaceholder(
+                    type: media.type,
+                    title: media.title,
+                  ),
+                ),
               ),
             ),
             Padding(

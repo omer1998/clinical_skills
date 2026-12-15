@@ -19,7 +19,7 @@ abstract final class BrowserFileService {
   static Future<PickedFile?> pickMediaFile() async {
     final input = web.HTMLInputElement()
       ..type = 'file'
-      ..accept = 'image/*,video/mp4';
+      ..accept = 'image/*,.svg,video/mp4';
     input.click();
     await input.onChange.first;
 
@@ -89,6 +89,7 @@ abstract final class BrowserFileService {
     final name = file.name.toLowerCase();
     return type.startsWith('image/') ||
         type == 'video/mp4' ||
+        name.endsWith('.svg') ||
         name.endsWith('.mp4') ||
         name.endsWith('.png') ||
         name.endsWith('.jpg') ||
