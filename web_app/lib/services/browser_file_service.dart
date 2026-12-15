@@ -84,6 +84,27 @@ abstract final class BrowserFileService {
     web.URL.revokeObjectURL(url);
   }
 
+  /// Creates an in-memory `image/svg+xml` Blob URL so `<img>` renders SVGs
+  /// reliably even when Storage serves them as `text/plain` or `attachment`.
+  static String createSvgBlobUrl(String svgMarkup) {
+    var normalized = svgMarkup.trim();
+    if (normalized.contains('<svg') && !normalized.contains('xmlns=')) {
+      normalized = normalized.replaceFirst(
+        '<svg',
+        '<svg xmlns="http://www.w3.org/2000/svg"',
+      );
+    }
+    final blob = web.Blob(
+      [normalized.toJS].toJS,
+      web.BlobPropertyBag(type: 'image/svg+xml;charset=utf-8'),
+    );
+    return web.URL.createObjectURL(blob);
+  }
+
+  static void revokeObjectUrl(String url) {
+    web.URL.revokeObjectURL(url);
+  }
+
   static bool _isSupportedMedia(web.File file) {
     final type = file.type.toLowerCase();
     final name = file.name.toLowerCase();
