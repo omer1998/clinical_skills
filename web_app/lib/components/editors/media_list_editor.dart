@@ -168,7 +168,7 @@ class _MediaListEditorState extends State<MediaListEditor> {
           ),
         ]),
         div(classes: 'muted', [
-          .text('Supports PNG, JPG, WebP, screenshots, and MP4 videos'),
+          .text('Supports SVG, PNG, JPG, WebP, screenshots, and MP4 videos'),
         ]),
       ],
     );
