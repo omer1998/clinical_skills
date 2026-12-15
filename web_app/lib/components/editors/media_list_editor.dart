@@ -7,6 +7,7 @@ import '../../services/supabase_staff_service.dart';
 import '../common/form_fields.dart';
 import 'editor_helpers.dart';
 import 'string_list_editor.dart';
+import 'svg_preview.dart';
 
 /// Reusable CRUD editor for `List<ClinicalMedia>` shared by StepEditor and
 /// SignEditor. Supports browse upload, drag-and-drop, and Ctrl+V image paste.
@@ -174,10 +175,17 @@ class _MediaListEditorState extends State<MediaListEditor> {
     );
   }
 
+  bool _isSvgUrl(String? url) {
+    if (url == null || url.isEmpty) return false;
+    final uri = Uri.tryParse(url);
+    return (uri?.path ?? url).toLowerCase().endsWith('.svg');
+  }
+
   Component _buildMediaCard(int idx, ClinicalMedia media) {
     final previewUrl = media.remoteUrl;
     final hasPreview = previewUrl != null && previewUrl.isNotEmpty;
     final youtubeId = extractYouTubeVideoId(previewUrl);
+    final isSvg = _isSvgUrl(previewUrl);
 
     return div(classes: 'nested-card', [
       div(classes: 'editor-section-head', [
@@ -185,6 +193,7 @@ class _MediaListEditorState extends State<MediaListEditor> {
           span(classes: 'chip chip-teal', [.text(media.type)]),
           if (youtubeId != null)
             span(classes: 'chip chip-green', [.text('YouTube')]),
+          if (isSvg) span(classes: 'chip chip-green', [.text('SVG')]),
         ]),
         reorderActions(
           index: idx,
@@ -215,6 +224,8 @@ class _MediaListEditorState extends State<MediaListEditor> {
           },
           [],
         )
+      else if (hasPreview && isSvg)
+        SvgPreview(url: previewUrl, alt: media.title)
       else if (hasPreview && media.type != 'video')
         img(classes: 'media-thumb', src: previewUrl, alt: media.title)
       else if (hasPreview && media.type == 'video')
