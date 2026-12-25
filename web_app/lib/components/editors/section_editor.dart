@@ -2,6 +2,8 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 
 import '../../models/clinical_models.dart';
+import '../../models/media_collector.dart';
+import '../../services/supabase_staff_service.dart';
 import '../common/form_fields.dart';
 import 'editor_helpers.dart';
 
@@ -17,6 +19,7 @@ class SectionEditor extends StatefulComponent {
     required this.onDelete,
     required this.onSelectStep,
     required this.onChanged,
+    required this.onStatus,
     this.depth = 0,
     this.focusedSectionId,
     this.inheritedPatientPositioning,
@@ -31,6 +34,7 @@ class SectionEditor extends StatefulComponent {
   final VoidCallback onDelete;
   final void Function(ExamStep step) onSelectStep;
   final VoidCallback onChanged;
+  final void Function(String message) onStatus;
   final int depth;
   final String? focusedSectionId;
   final String? inheritedPatientPositioning;
@@ -176,6 +180,36 @@ class _SectionEditorState extends State<SectionEditor> {
     );
   }
 
+  Future<void> _deleteStep(ExamSection sec, int idx) async {
+    final step = sec.steps[idx];
+    final error = await SupabaseStaffService.instance.deleteMediaItems(
+      MediaCollector.fromStep(step),
+    );
+    if (error != null) {
+      component.onStatus(error);
+      return;
+    }
+    sec.steps.removeAt(idx);
+    component.onStatus('Deleted step "${step.title}" and its uploaded media.');
+    component.onChanged();
+  }
+
+  Future<void> _deleteSubsection(ExamSection sec, int subIdx) async {
+    final sub = sec.subsections[subIdx];
+    final error = await SupabaseStaffService.instance.deleteMediaItems(
+      MediaCollector.fromSection(sub),
+    );
+    if (error != null) {
+      component.onStatus(error);
+      return;
+    }
+    sec.subsections.removeAt(subIdx);
+    component.onStatus(
+      'Deleted subsection "${sub.title}" and its uploaded media.',
+    );
+    component.onChanged();
+  }
+
   Component _buildStepsSection(ExamSection sec) {
     return div(classes: 'editor-section', [
       label(classes: 'field-label', [
@@ -204,10 +238,7 @@ class _SectionEditorState extends State<SectionEditor> {
               moveListItem(sec.steps, idx, idx + 1);
               component.onChanged();
             },
-            onDelete: () {
-              sec.steps.removeAt(idx);
-              component.onChanged();
-            },
+            onDelete: () => _deleteStep(sec, idx),
             extra: [
               button(
                 classes: 'btn btn-sm btn-teal',
@@ -255,12 +286,10 @@ class _SectionEditorState extends State<SectionEditor> {
             moveListItem(sec.subsections, subIdx, subIdx + 1);
             component.onChanged();
           },
-          onDelete: () {
-            sec.subsections.removeAt(subIdx);
-            component.onChanged();
-          },
+          onDelete: () => _deleteSubsection(sec, subIdx),
           onSelectStep: component.onSelectStep,
           onChanged: component.onChanged,
+          onStatus: component.onStatus,
         ),
       div(classes: 'add-row', [
         input(

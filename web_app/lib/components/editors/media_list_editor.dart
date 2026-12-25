@@ -35,6 +35,31 @@ class _MediaListEditorState extends State<MediaListEditor> {
   final _service = SupabaseStaffService.instance;
   bool _uploading = false;
   bool _isDragging = false;
+  String? _deletingMediaId;
+
+  Future<void> _deleteMedia(int idx) async {
+    final media = component.items[idx];
+    if (_deletingMediaId != null) return;
+
+    final isStorageFile = _service.extractStoragePath(media.remoteUrl) != null;
+    setState(() => _deletingMediaId = media.id);
+    final error = await _service.deleteMediaItems([media]);
+    if (!mounted) return;
+    setState(() => _deletingMediaId = null);
+
+    if (error != null) {
+      component.onStatus(error);
+      return;
+    }
+
+    component.items.removeAt(idx);
+    component.onStatus(
+      isStorageFile
+          ? 'Deleted "${media.title}" from Supabase Storage.'
+          : 'Removed "${media.title}".',
+    );
+    component.onChanged();
+  }
 
   Future<void> _uploadFromPicker() async {
     final picked = await BrowserFileService.pickMediaFile();
@@ -198,7 +223,7 @@ class _MediaListEditorState extends State<MediaListEditor> {
         reorderActions(
           index: idx,
           count: component.items.length,
-          deleteLabel: 'Delete',
+          deleteLabel: _deletingMediaId == media.id ? 'Deleting...' : 'Delete',
           onMoveUp: () {
             moveListItem(component.items, idx, idx - 1);
             component.onChanged();
@@ -207,10 +232,7 @@ class _MediaListEditorState extends State<MediaListEditor> {
             moveListItem(component.items, idx, idx + 1);
             component.onChanged();
           },
-          onDelete: () {
-            component.items.removeAt(idx);
-            component.onChanged();
-          },
+          onDelete: () => _deleteMedia(idx),
         ),
       ]),
       if (youtubeId != null)
