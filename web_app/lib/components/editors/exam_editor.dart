@@ -3,6 +3,8 @@ import 'package:jaspr/jaspr.dart';
 
 import '../../controllers/dashboard_controller.dart';
 import '../../models/clinical_models.dart';
+import '../../models/media_collector.dart';
+import '../../services/supabase_staff_service.dart';
 import '../common/form_fields.dart';
 import 'editor_helpers.dart';
 import 'section_editor.dart';
@@ -238,6 +240,20 @@ class _ExamEditorState extends State<ExamEditor> {
     ]);
   }
 
+  Future<void> _deleteSection(ClinicalExamination exam, int idx) async {
+    final sec = exam.sections[idx];
+    final error = await SupabaseStaffService.instance.deleteMediaItems(
+      MediaCollector.fromSection(sec),
+    );
+    if (error != null) {
+      component.onStatus(error);
+      return;
+    }
+    exam.sections.removeAt(idx);
+    component.onStatus('Deleted section "${sec.title}" and its uploaded media.');
+    component.onChanged();
+  }
+
   Component _buildFrameworkTab(ClinicalExamination exam) {
     return div(classes: 'card form-stack', [
       h3([.text('Framework sections (${exam.sections.length})')]),
@@ -277,16 +293,14 @@ class _ExamEditorState extends State<ExamEditor> {
               moveListItem(exam.sections, idx, idx + 1);
               component.onChanged();
             },
-            onDelete: () {
-              exam.sections.removeAt(idx);
-              component.onChanged();
-            },
+            onDelete: () => _deleteSection(exam, idx),
             onSelectStep: (step) => component.controller.selectStep(
               systemId: exam.systemId,
               examId: exam.id,
               stepId: step.id,
             ),
             onChanged: component.onChanged,
+            onStatus: component.onStatus,
           ),
     ]);
   }

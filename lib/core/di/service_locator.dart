@@ -105,7 +105,12 @@ void _registerLibraryFeature() {
       contentUpdates: sl<ContentSyncService>().onContentUpdated,
     ),
   );
-  sl.registerFactory(() => SystemDetailCubit(sl()));
+  sl.registerFactory(
+    () => SystemDetailCubit(
+      sl(),
+      contentUpdates: sl<ContentSyncService>().onContentUpdated,
+    ),
+  );
 }
 
 void _registerClinicalSignsFeature() {

@@ -2,6 +2,8 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 
 import '../../models/clinical_models.dart';
+import '../../models/media_collector.dart';
+import '../../services/supabase_staff_service.dart';
 import '../common/form_fields.dart';
 import 'editor_helpers.dart';
 import 'media_list_editor.dart';
@@ -66,6 +68,26 @@ class _SignEditorState extends State<SignEditor> {
     for (final (idx, sign) in component.bundle.clinicalSigns.indexed) {
       sign.sortOrder = idx;
     }
+  }
+
+  Future<void> _deleteSign(ClinicalSign sign) async {
+    final error = await SupabaseStaffService.instance.deleteMediaItems(
+      MediaCollector.fromSign(sign),
+    );
+    if (!mounted) return;
+    if (error != null) {
+      component.onStatus(error);
+      return;
+    }
+    component.bundle.clinicalSigns.remove(sign);
+    _syncSortOrders();
+    if (_selectedSignId == sign.id) {
+      setState(() => _selectedSignId = null);
+    }
+    component.onStatus(
+      'Deleted clinical sign "${sign.name}" and its uploaded media.',
+    );
+    component.onChanged();
   }
 
   @override
@@ -147,11 +169,7 @@ class _SignEditorState extends State<SignEditor> {
             _syncSortOrders();
             component.onChanged();
           },
-          onDelete: () {
-            signs.removeAt(idx);
-            _syncSortOrders();
-            component.onChanged();
-          },
+          onDelete: () => _deleteSign(sign),
           extra: [
             button(
               classes: 'btn btn-sm btn-teal',
@@ -176,12 +194,7 @@ class _SignEditorState extends State<SignEditor> {
           span(classes: 'chip', [.text(sign.id)]),
           button(
             classes: 'btn btn-sm btn-danger',
-            onClick: () {
-              component.bundle.clinicalSigns.remove(sign);
-              _syncSortOrders();
-              setState(() => _selectedSignId = null);
-              component.onChanged();
-            },
+            onClick: () => _deleteSign(sign),
             [.text('Delete sign')],
           ),
         ]),
