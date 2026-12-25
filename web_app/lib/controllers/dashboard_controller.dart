@@ -1,5 +1,6 @@
 import '../components/editors/editor_helpers.dart';
 import '../models/clinical_models.dart';
+import '../models/media_collector.dart';
 import '../services/browser_file_service.dart';
 import '../services/supabase_staff_service.dart';
 
@@ -341,7 +342,17 @@ class DashboardController {
     markDirty(bundle);
   }
 
-  void deleteExamination(ClinicalBundle bundle, ClinicalExamination exam) {
+  Future<void> deleteExamination(
+    ClinicalBundle bundle,
+    ClinicalExamination exam,
+  ) async {
+    final media = MediaCollector.fromExamination(exam);
+    final error = await _service.deleteMediaItems(media);
+    if (error != null) {
+      setStatus(error, isError: true);
+      return;
+    }
+
     bundle.examinations.remove(exam);
     _syncExamSortOrders(bundle);
     if (selectedExamId == exam.id) {
@@ -349,6 +360,7 @@ class DashboardController {
       selectedSectionId = null;
       selectedStepId = null;
     }
+    setStatus('Deleted examination "${exam.title}" and its uploaded media.');
     markDirty(bundle);
   }
 

@@ -6,6 +6,7 @@ import 'package:supabase/supabase.dart';
 
 import '../config/supabase_config.dart';
 import '../models/clinical_models.dart';
+import '../models/media_collector.dart';
 
 class StaffUser {
   const StaffUser({
@@ -198,9 +199,13 @@ class SupabaseStaffService {
     }
   }
 
-  /// Deletes a bundle locally and from Supabase `public.content_bundles` when
-  /// connected.
+  /// Deletes a bundle's Storage media first (strictly), then removes the
+  /// bundle from Supabase `public.content_bundles` and local state.
   Future<String?> deleteBundle(ClinicalBundle bundle) async {
+    final media = MediaCollector.fromBundle(bundle);
+    final mediaError = await deleteMediaItems(media);
+    if (mediaError != null) return mediaError;
+
     final client = _client;
     if (client != null) {
       try {
@@ -212,6 +217,97 @@ class SupabaseStaffService {
     bundles.remove(bundle);
     notify();
     return null;
+  }
+
+  /// Extracts the bucket-relative Storage path from a Supabase public URL
+  /// for `SupabaseConfig.mediaBucket`, or returns `null` for external URLs
+  /// (e.g. YouTube) and placeholders.
+  String? extractStoragePath(String? remoteUrl) {
+    if (remoteUrl == null || remoteUrl.trim().isEmpty) return null;
+    final uri = Uri.tryParse(remoteUrl.trim());
+    if (uri == null) return null;
+
+    final marker = '/storage/v1/object/public/${SupabaseConfig.mediaBucket}/';
+    final idx = uri.path.indexOf(marker);
+    if (idx == -1) return null;
+
+    final rawPath = uri.path.substring(idx + marker.length);
+    if (rawPath.isEmpty) return null;
+    return Uri.decodeComponent(rawPath);
+  }
+
+  /// Strictly deletes all Supabase Storage files referenced by [items] (unless
+  /// still referenced by another media item outside [items]).
+  ///
+  /// Returns `null` on success, or an error message if Supabase Storage did
+  /// not confirm deletion of every targeted file.
+  Future<String?> deleteMediaItems(List<ClinicalMedia> items) async {
+    if (items.isEmpty) return null;
+
+    final deletingSet = items.toSet();
+    final stillReferencedPaths = _collectReferencedStoragePaths(
+      excluding: deletingSet,
+    );
+
+    final pathsToDelete = <String>{};
+    for (final item in items) {
+      final path = extractStoragePath(item.remoteUrl);
+      if (path != null && !stillReferencedPaths.contains(path)) {
+        pathsToDelete.add(path);
+      }
+    }
+    if (pathsToDelete.isEmpty) return null;
+
+    final client = _client;
+    if (client == null) {
+      return 'Sign in with Supabase to delete uploaded media from Storage.';
+    }
+
+    try {
+      final pathList = pathsToDelete.toList(growable: false);
+      final removed = await client.storage
+          .from(SupabaseConfig.mediaBucket)
+          .remove(pathList);
+
+      final removedNames = removed.map((file) => file.name).toSet();
+      final unconfirmed = pathList
+          .where((path) => !removedNames.contains(path))
+          .toList(growable: false);
+
+      // If Supabase didn't return a path in `removed`, verify whether the file
+      // is already absent (400/404) vs. still present (200, e.g. RLS blocked).
+      final stillPresent = <String>[];
+      for (final path in unconfirmed) {
+        final publicUrl =
+            client.storage.from(SupabaseConfig.mediaBucket).getPublicUrl(path);
+        final res = await http.head(Uri.parse(publicUrl));
+        if (res.statusCode == 200) {
+          stillPresent.add(path);
+        }
+      }
+
+      if (stillPresent.isNotEmpty) {
+        return 'Storage deletion failed — file(s) still exist in Storage: '
+            '${stillPresent.join(', ')}. Check staff delete permissions.';
+      }
+      return null;
+    } catch (e) {
+      return 'Failed to delete media from Supabase Storage: $e';
+    }
+  }
+
+  Set<String> _collectReferencedStoragePaths({
+    required Set<ClinicalMedia> excluding,
+  }) {
+    final referenced = <String>{};
+    for (final bundle in bundles) {
+      for (final media in MediaCollector.fromBundle(bundle)) {
+        if (excluding.contains(media)) continue;
+        final path = extractStoragePath(media.remoteUrl);
+        if (path != null) referenced.add(path);
+      }
+    }
+    return referenced;
   }
 
   /// Uploads an image or video directly to Supabase Storage (`clinical-media`).
