@@ -14,7 +14,11 @@ class TopNav extends StatelessComponent {
     return header(classes: 'topbar', [
       div(classes: 'topbar-inner', [
         div(classes: 'brand', [
-          span(classes: 'brand-dot', []),
+          img(
+            classes: 'brand-logo',
+            src: '/images/logo-icon.svg',
+            alt: 'Clinical Skills',
+          ),
           .text('Clinical Skills · Staff Dashboard'),
         ]),
         div(classes: 'nav-links', [

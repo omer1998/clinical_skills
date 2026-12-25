@@ -1,11 +1,11 @@
 {
-    "name": "clinical_examination",
-    "short_name": "clinical_examination",
+    "name": "Clinical Skills",
+    "short_name": "Clinical Skills",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#14213D",
+    "theme_color": "#0F766E",
+    "description": "Offline-first clinical physical examination learning platform for medical students.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

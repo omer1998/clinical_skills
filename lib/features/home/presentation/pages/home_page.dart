@@ -5,6 +5,7 @@ import 'package:clinical_examination/core/state/view_state.dart';
 import 'package:clinical_examination/core/utils/app_clock.dart';
 import 'package:clinical_examination/core/utils/relative_date_formatter.dart';
 import 'package:clinical_examination/core/widgets/app_card.dart';
+import 'package:clinical_examination/core/widgets/app_logo.dart';
 import 'package:clinical_examination/core/widgets/labeled_progress_bar.dart';
 import 'package:clinical_examination/core/widgets/responsive_center.dart';
 import 'package:clinical_examination/core/widgets/section_header.dart';
@@ -26,7 +27,7 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Clinical Skills')),
+      appBar: AppBar(title: const AppLogo.horizontal(height: 28)),
       body: BlocBuilder<HomeCubit, ViewState<HomeDashboard>>(
         builder: (context, state) {
           return ViewStateView<HomeDashboard>(
