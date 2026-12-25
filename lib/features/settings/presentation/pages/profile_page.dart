@@ -5,6 +5,7 @@ import 'package:clinical_examination/core/di/service_locator.dart';
 import 'package:clinical_examination/core/extensions/context_extensions.dart';
 import 'package:clinical_examination/core/routing/app_routes.dart';
 import 'package:clinical_examination/core/widgets/app_card.dart';
+import 'package:clinical_examination/core/widgets/app_logo.dart';
 import 'package:clinical_examination/core/widgets/info_chip.dart';
 import 'package:clinical_examination/core/widgets/responsive_center.dart';
 import 'package:clinical_examination/core/widgets/section_header.dart';
@@ -192,6 +193,8 @@ class ProfilePage extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      const AppLogo.horizontal(height: 30),
+                      const SizedBox(height: AppSpacing.sm),
                       Text(
                         '${AppConstants.appName} v${AppConstants.appVersion}',
                         style: context.textTheme.titleSmall,

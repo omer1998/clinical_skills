@@ -6,11 +6,13 @@
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Clinical Skills — Interactive Physical Examination Learning Platform.">
+  <meta name="theme-color" content="#0F766E">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="Clinical Skills">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
-  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
   <title>Clinical Skills</title>
   <link rel="manifest" href="manifest.json">
   <style>
@@ -26,14 +28,20 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      color: #1B2A4A;
+      gap: 20px;
+      padding: 24px;
+      background-color: #F6F7F9;
+      color: #14213D;
+    }
+    .splash-logo {
+      width: 164px;
+      height: auto;
     }
     .spinner {
-      width: 34px;
-      height: 34px;
+      width: 30px;
+      height: 30px;
       border: 3px solid #E1E5EB;
-      border-top-color: #0F8B8D;
+      border-top-color: #0F766E;
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
     }
@@ -42,8 +50,8 @@
 </head>
 <body>
   <div id="app-loader">
+    <img class="splash-logo" src="icons/logo-stacked.svg" alt="Clinical Skills" />
     <div class="spinner"></div>
-    <div style="font-weight: 600; font-size: 15px;">Loading Clinical Skills…</div>
   </div>
   <script>
     if ('serviceWorker' in navigator) {

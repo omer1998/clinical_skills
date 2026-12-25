@@ -41,6 +41,11 @@ class _StaffLoginPageState extends State<StaffLoginPage> {
       styles: Styles(maxWidth: 440.px, margin: Spacing.only(top: 48.px)),
       [
         div(classes: 'card', [
+          img(
+            classes: 'login-logo',
+            src: '/images/logo.svg',
+            alt: 'Clinical Skills',
+          ),
           div(classes: 'eyebrow', [.text('Clinical Skills CMS')]),
           h1([.text('Staff Sign In')]),
           p(classes: 'muted', [
