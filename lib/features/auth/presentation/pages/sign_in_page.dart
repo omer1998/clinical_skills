@@ -2,6 +2,7 @@ import 'package:clinical_examination/core/constants/app_spacing.dart';
 import 'package:clinical_examination/core/extensions/context_extensions.dart';
 import 'package:clinical_examination/core/routing/app_routes.dart';
 import 'package:clinical_examination/core/widgets/app_card.dart';
+import 'package:clinical_examination/core/widgets/app_logo.dart';
 import 'package:clinical_examination/core/widgets/responsive_center.dart';
 import 'package:clinical_examination/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:flutter/material.dart';
@@ -82,6 +83,8 @@ class _SignInPageState extends State<SignInPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      const AppLogo.horizontal(height: 36),
+                      const SizedBox(height: AppSpacing.lg),
                       Text(
                         _isSignUp
                             ? 'Create a Clinical Skills account'
