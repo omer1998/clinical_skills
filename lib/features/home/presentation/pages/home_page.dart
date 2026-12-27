@@ -34,8 +34,9 @@ class HomePage extends StatelessWidget {
             state: state,
             onRetry: () => context.read<HomeCubit>().load(),
             builder: (context, dashboard) => RefreshIndicator(
-              onRefresh: () => context.read<HomeCubit>().load(),
+              onRefresh: () => context.read<HomeCubit>().refresh(),
               child: ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
                 padding: const EdgeInsets.all(AppSpacing.lg),
                 children: [
                   ResponsiveCenter(

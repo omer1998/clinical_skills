@@ -32,8 +32,29 @@ class LibraryCubit extends Cubit<ViewState<LibraryData>> {
   ExaminationQuery _query = const ExaminationQuery();
 
   Future<void> _refreshAfterSync() async {
-    await load();
-    if (_query.isActive) await _applyQuery();
+    final systemsResult = await _repository.getClinicalSystems();
+    if (isClosed) return;
+    systemsResult.fold(
+      onSuccess: (systems) {
+        _cachedSystems = systems;
+        if (systems.isEmpty) {
+          emit(const ViewEmpty());
+        } else if (_query.isActive) {
+          _applyQuery();
+        } else {
+          emit(
+            ViewLoaded(
+              LibraryData(
+                systems: systems,
+                searchResults: const [],
+                query: _query,
+              ),
+            ),
+          );
+        }
+      },
+      onFailure: (_) {},
+    );
   }
 
   @override

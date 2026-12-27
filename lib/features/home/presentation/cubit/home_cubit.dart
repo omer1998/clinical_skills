@@ -14,7 +14,7 @@ class HomeCubit extends Cubit<ViewState<HomeDashboard>> {
     required this._progressRepository,
     Stream<int>? contentUpdates,
   }) : super(const ViewLoading()) {
-    _syncSub = contentUpdates?.listen((_) => load());
+    _syncSub = contentUpdates?.listen((_) => refresh());
   }
 
   final GetHomeDashboard _getHomeDashboard;
@@ -49,6 +49,24 @@ class HomeCubit extends Cubit<ViewState<HomeDashboard>> {
         );
       },
       onFailure: (failure) => emit(ViewFailure(failure.message)),
+    );
+  }
+
+  /// Refreshes dashboard data in place without emitting [ViewLoading], so
+  /// [RefreshIndicator] stays mounted and dismisses cleanly when finished.
+  Future<void> refresh() async {
+    final result = await _getHomeDashboard();
+    if (isClosed) return;
+    result.fold(
+      onSuccess: (dashboard) {
+        _latestDashboard = dashboard;
+        emit(ViewLoaded(dashboard));
+      },
+      onFailure: (failure) {
+        if (_latestDashboard == null) {
+          emit(ViewFailure(failure.message));
+        }
+      },
     );
   }
 
