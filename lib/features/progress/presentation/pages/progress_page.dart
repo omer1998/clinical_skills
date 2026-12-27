@@ -31,8 +31,9 @@ class ProgressPage extends StatelessWidget {
             state: state,
             onRetry: () => context.read<ProgressCubit>().load(),
             builder: (context, progress) => RefreshIndicator(
-              onRefresh: () => context.read<ProgressCubit>().load(),
+              onRefresh: () => context.read<ProgressCubit>().refresh(),
               child: ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
                 padding: const EdgeInsets.all(AppSpacing.lg),
                 children: [
                   ResponsiveCenter(

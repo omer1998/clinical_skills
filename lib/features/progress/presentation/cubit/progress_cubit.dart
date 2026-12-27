@@ -20,6 +20,15 @@ class ProgressCubit extends Cubit<ViewState<OverallProgress>> {
     );
   }
 
+  /// Refreshes progress in place without emitting [ViewLoading] or restarting
+  /// the reactive stream, so [RefreshIndicator] dismisses cleanly.
+  Future<void> refresh() async {
+    final result = await _repository.getOverallProgress();
+    if (!isClosed) {
+      emit(result.toViewState());
+    }
+  }
+
   @override
   Future<void> close() async {
     await _subscription?.cancel();

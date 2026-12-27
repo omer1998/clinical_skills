@@ -14,11 +14,15 @@ Future<void> main() async {
 
   SupabaseClient? supabaseClient;
   if (SupabaseConfig.isConfigured) {
-    await Supabase.initialize(
-      url: SupabaseConfig.url,
-      publishableKey: SupabaseConfig.anonKey,
-    );
-    supabaseClient = Supabase.instance.client;
+    try {
+      await Supabase.initialize(
+        url: SupabaseConfig.url,
+        publishableKey: SupabaseConfig.anonKey,
+      ).timeout(const Duration(seconds: 10));
+      supabaseClient = Supabase.instance.client;
+    } catch (e) {
+      debugPrint('Supabase init skipped (offline/timeout): $e');
+    }
   }
 
   await configureDependencies(supabaseClient: supabaseClient);
@@ -28,25 +32,34 @@ Future<void> main() async {
       await sl<ContentBundleRegistry>().hasAnyInstalledBundles();
   if (!hasLocalCache) {
     // First visit: fetch initial content from Supabase into local Drift cache
-    // before rendering so the student never sees an empty flash.
-    final result = await sl<ContentSyncService>().syncFromRemote();
-    result.fold(
-      onSuccess: (_) {},
-      onFailure: (failure) =>
-          debugPrint('Initial content sync failed: ${failure.message}'),
-    );
+    // before rendering (bounded by timeout so offline launch never hangs).
+    try {
+      final result = await sl<ContentSyncService>()
+          .syncFromRemote()
+          .timeout(const Duration(seconds: 12));
+      result.fold(
+        onSuccess: (_) {},
+        onFailure: (failure) =>
+            debugPrint('Initial content sync failed: ${failure.message}'),
+      );
+    } catch (e) {
+      debugPrint('Initial content sync timed out: $e');
+    }
   } else {
-    // Already cached locally: launch offline-first immediately and sync any
-    // newer bundle versions in the background.
-    unawaited(
-      sl<ContentSyncService>().syncFromRemote().then(
-        (result) => result.fold(
-          onSuccess: (_) {},
-          onFailure: (failure) =>
-              debugPrint('Background content sync failed: ${failure.message}'),
+    // Already cached locally: let Home & Library finish reading local SQLite
+    // on the first frame BEFORE starting background sync so the Drift Web
+    // Worker is never blocked during initial screen load.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      unawaited(
+        sl<ContentSyncService>().syncFromRemote().then(
+          (result) => result.fold(
+            onSuccess: (_) {},
+            onFailure: (failure) =>
+                debugPrint('Background content sync failed: ${failure.message}'),
+          ),
         ),
-      ),
-    );
+      );
+    });
   }
 
   runApp(const ClinicalExaminationApp());
